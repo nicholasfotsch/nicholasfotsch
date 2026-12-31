@@ -29,4 +29,3 @@ Coding agents write most of the code. I write the evals and answer keys, and I a
 Stack: Python, JavaScript, Tesseract OCR, Mac and Windows installers.
 
 Background: Petroleum engineer (50+ refinery, pipeline, and terminal projects at Par Pacific; the $1.2B+ Red Hill defueling mission at NAVFAC), then B2B and federal sales. [LinkedIn](https://www.linkedin.com/in/nick-fotsch-0a84b4b5)
-
