@@ -1,16 +1,32 @@
 # Nick Fotsch
 
-I build local-first AI tools for project teams. They run on a laptop, keep sensitive files private, and show where every answer came from, so users can trust what they see.
+I build local-first desktop apps for project teams. They read scanned documents with offline OCR, and I package them as Mac and Windows installers.
 
-**Background:** Petroleum engineer. Five years running 50+ refinery, pipeline, and terminal projects at Par Pacific, then the $1.2B+ Red Hill defueling and closure mission at NAVFAC, then B2B and federal sales. I've sat on both sides of a bid.
+## Currently building
 
-**What I'm building now:** a desktop app that helps project managers review bids on public infrastructure projects.
-- Reads every bid, including scanned pages, and lines up bidders side by side: totals, revised bids, exclusions, and missing prices (blank, never $0).
-- Links every finding to the exact page in the bid, so a PM can check it in one click.
-- Works fully offline with no AI, or with AI the team chooses, including AI their company has already approved.
+A beta desktop app for reviewing bids. It lines up each bidder's totals, revised bids, exclusions, and missing prices, and links every finding to its source page.
 
-**Stack:** Python, JavaScript, offline OCR (Tesseract), Mac and Windows installers.
+```text
+bid documents (typed PDFs, scans)
+  -> extract text (Tesseract OCR for scans)
+  -> extract totals, line items, exclusions
+  -> cross-check written amounts and line-item math
+  -> review screen, Excel, PDF (each finding cites a page)
+```
 
-**AI-to-rules distillation:** I run AI and the rules-only version on the same real bids and grade both against answer keys (evals). When AI catches something the rules missed, I distill it into a deterministic rule, test it on bids it's never seen, and keep it only if nothing else breaks. The offline version keeps getting smarter without sending anything to AI.
+- Runs offline by default (No AI). Teams can choose Standard AI or Company-Approved AI.
+- Uncertain totals get flagged for the PM to check. A missing price stays blank, never $0.
+- It compares bids. It doesn't rank bidders or pick a winner.
 
-[LinkedIn](https://www.linkedin.com/in/nick-fotsch-0a84b4b5)
+## AI-to-rules distillation
+
+I use AI to teach the No AI code. When AI catches something the rules missed, I distill it into a deterministic rule, so the offline app keeps improving without needing AI at run time.
+
+## How I work
+
+Coding agents write most of the code. I write the evals and answer keys, and I approve each change after comparing before-and-after scores. A separate harness grades every change on held-out bids, to catch fixes that only work on the documents I tuned them on.
+
+Stack: Python, JavaScript, Tesseract OCR, Mac and Windows installers.
+
+Background: Petroleum engineer (50+ refinery, pipeline, and terminal projects at Par Pacific; the $1.2B+ Red Hill defueling mission at NAVFAC), then B2B and federal sales. [LinkedIn](https://www.linkedin.com/in/nick-fotsch-0a84b4b5)
+
